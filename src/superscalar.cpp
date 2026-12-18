@@ -364,7 +364,7 @@ namespace randomx {
 			instr.setImm32(imm32_);
 		}
 
-		void createForSlot(Blake2Generator& gen, int slotSize, int fetchType, bool isLast, bool isFirst) {
+		void createForSlot(Blake2Generator& gen, int slotSize, int fetchType, bool isLast) {
 			switch (slotSize)
 			{
 			case 3:
@@ -692,7 +692,7 @@ namespace randomx {
 					if (portsSaturated || programSize >= SuperscalarMaxSize)
 						break;
 					//select an instruction so that the first macro-op fits into the current slot
-					currentInstruction.createForSlot(gen, decodeBuffer->getCounts()[bufferIndex], decodeBuffer->getIndex(), decodeBuffer->getSize() == bufferIndex + 1, bufferIndex == 0);
+					currentInstruction.createForSlot(gen, decodeBuffer->getCounts()[bufferIndex], decodeBuffer->getIndex(), decodeBuffer->getSize() == bufferIndex + 1);
 					macroOpIndex = 0;
 					if (trace) std::cout << "; " << currentInstruction.getInfo().getName() << std::endl;
 				}

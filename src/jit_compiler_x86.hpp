@@ -57,9 +57,6 @@ namespace randomx {
 		DatasetInitFunc* getDatasetInitFunc() {
 			return (DatasetInitFunc*)code;
 		}
-		uint8_t* getCode() {
-			return code;
-		}
 		size_t getCodeSize();
 		void enableWriting();
 		void enableExecution();
@@ -76,7 +73,7 @@ namespace randomx {
 		randomx_flags vmFlags;
 
 		void generateProgramPrologue(Program&, ProgramConfiguration&);
-		void generateProgramEpilogue(Program&, ProgramConfiguration&);
+		void generateProgramEpilogue(ProgramConfiguration&);
 		void genAddressReg(Instruction&, bool);
 		void genAddressRegDst(Instruction&);
 		void genAddressImm(Instruction&);

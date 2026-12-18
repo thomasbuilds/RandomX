@@ -231,7 +231,6 @@ void* generateDatasetInitVectorRV64(uint8_t* buf, SuperscalarProgramList &progra
 
 #define emit16(value) { const uint16_t t = value; memcpy(p, &t, 2); p += 2; }
 #define emit32(value) { const uint32_t t = value; memcpy(p, &t, 4); p += 4; }
-#define emit64(value) { const uint64_t t = value; memcpy(p, &t, 8); p += 8; }
 #define emit_data(arr) { memcpy(p, arr, sizeof(arr)); p += sizeof(arr); }
 
 static void imm_to_x5(uint32_t imm, uint8_t*& p)

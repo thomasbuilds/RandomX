@@ -189,7 +189,6 @@ namespace randomx {
 
 	const int32_t epilogueOffset = CodeSize - epilogueSize;
 
-	static const uint8_t REX_ADD_RR[] = { 0x4d, 0x03 };
 	static const uint8_t REX_ADD_RM[] = { 0x4c, 0x03 };
 	static const uint8_t REX_SUB_RR[] = { 0x4d, 0x2b };
 	static const uint8_t REX_SUB_RM[] = { 0x4c, 0x2b };
@@ -203,29 +202,11 @@ namespace randomx {
 	static const uint8_t REX_MUL_M[] = { 0x48, 0xf7 };
 	static const uint8_t REX_81[] = { 0x49, 0x81 };
 	static const uint8_t AND_EAX_I = 0x25;
-	static const uint8_t MOV_EAX_I = 0xb8;
 	static const uint8_t MOV_RAX_I[] = { 0x48, 0xb8 };
-	static const uint8_t MOV_RCX_I[] = { 0x48, 0xb9 };
 	static const uint8_t REX_LEA[] = { 0x4f, 0x8d };
 	static const uint8_t REX_MUL_MEM[] = { 0x48, 0xf7, 0x24, 0x0e };
 	static const uint8_t REX_IMUL_MEM[] = { 0x48, 0xf7, 0x2c, 0x0e };
-	static const uint8_t REX_SHR_RAX[] = { 0x48, 0xc1, 0xe8 };
-	static const uint8_t RAX_ADD_SBB_1[] = { 0x48, 0x83, 0xC0, 0x01, 0x48, 0x83, 0xD8, 0x00 };
-	static const uint8_t MUL_RCX[] = { 0x48, 0xf7, 0xe1 };
-	static const uint8_t REX_SHR_RDX[] = { 0x48, 0xc1, 0xea };
-	static const uint8_t REX_SH[] = { 0x49, 0xc1 };
-	static const uint8_t MOV_RCX_RAX_SAR_RCX_63[] = { 0x48, 0x89, 0xc1, 0x48, 0xc1, 0xf9, 0x3f };
 	static const uint8_t AND_ECX_I[] = { 0x81, 0xe1 };
-	static const uint8_t ADD_RAX_RCX[] = { 0x48, 0x01, 0xC8 };
-	static const uint8_t SAR_RAX_I8[] = { 0x48, 0xC1, 0xF8 };
-	static const uint8_t NEG_RAX[] = { 0x48, 0xF7, 0xD8 };
-	static const uint8_t ADD_R_RAX[] = { 0x4C, 0x03 };
-	static const uint8_t XOR_EAX_EAX[] = { 0x33, 0xC0 };
-	static const uint8_t ADD_RDX_R[] = { 0x4c, 0x01 };
-	static const uint8_t SUB_RDX_R[] = { 0x4c, 0x29 };
-	static const uint8_t SAR_RDX_I8[] = { 0x48, 0xC1, 0xFA };
-	static const uint8_t TEST_RDX_RDX[] = { 0x48, 0x85, 0xD2 };
-	static const uint8_t SETS_AL_ADD_RDX_RAX[] = { 0x0F, 0x98, 0xC0, 0x48, 0x03, 0xD0 };
 	static const uint8_t REX_NEG[] = { 0x49, 0xF7 };
 	static const uint8_t REX_XOR_RR[] = { 0x4D, 0x33 };
 	static const uint8_t REX_XOR_RI[] = { 0x49, 0x81 };
@@ -238,15 +219,10 @@ namespace randomx {
 	static const uint8_t REX_SUBPD[] = { 0x66, 0x41, 0x0f, 0x5c };
 	static const uint8_t REX_XORPS[] = { 0x41, 0x0f, 0x57 };
 	static const uint8_t REX_MULPD[] = { 0x66, 0x41, 0x0f, 0x59 };
-	static const uint8_t REX_MAXPD[] = { 0x66, 0x41, 0x0f, 0x5f };
 	static const uint8_t REX_DIVPD[] = { 0x66, 0x41, 0x0f, 0x5e };
 	static const uint8_t SQRTPD[] = { 0x66, 0x0f, 0x51 };
 	static const uint8_t AND_OR_MOV_LDMXCSR[] = { 0x25, 0x00, 0x60, 0x00, 0x00, 0x0d, 0xc0, 0x9f, 0x00, 0x00, 0x89, 0x04, 0x24, 0x0f, 0xae, 0x14, 0x24 };
 	static const uint8_t ROL_RAX[] = { 0x48, 0xc1, 0xc0 };
-	static const uint8_t XOR_ECX_ECX[] = { 0x33, 0xC9 };
-	static const uint8_t REX_CMP_R32I[] = { 0x41, 0x81 };
-	static const uint8_t REX_CMP_M32I[] = { 0x81, 0x3c, 0x06 };
-	static const uint8_t MOVAPD[] = { 0x66, 0x0f, 0x29 };
 	static const uint8_t REX_MOV_MR[] = { 0x4c, 0x89 };
 	static const uint8_t REX_XOR_EAX[] = { 0x41, 0x33 };
 	static const uint8_t SUB_EBX[] = { 0x83, 0xEB, 0x01 };
@@ -256,15 +232,12 @@ namespace randomx {
 	static const uint8_t REX_XOR_RAX_R64[] = { 0x49, 0x33 };
 	static const uint8_t REX_XCHG[] = { 0x4d, 0x87 };
 	static const uint8_t REX_ANDPS_XMM12[] = { 0x45, 0x0F, 0x54, 0xE5, 0x45, 0x0F, 0x56, 0xE6 };
-	static const uint8_t REX_PADD[] = { 0x66, 0x44, 0x0f };
-	static const uint8_t PADD_OPCODES[] = { 0xfc, 0xfd, 0xfe, 0xd4 };
 	static const uint8_t CALL = 0xe8;
 	static const uint8_t REX_ADD_I[] = { 0x49, 0x81 };
 	static const uint8_t REX_TEST[] = { 0x49, 0xF7 };
 	static const uint8_t JZ[] = { 0x0f, 0x84 };
 	static const uint8_t RET = 0xc3;
 	static const uint8_t LEA_32[] = { 0x41, 0x8d };
-	static const uint8_t MOVNTI[] = { 0x4c, 0x0f, 0xc3 };
 	static const uint8_t ADD_EBX_I[] = { 0x81, 0xc3 };
 	static const uint8_t TEST_EAX_60SL13[] = { 0xa9, 0x00, 0x80, 0x07, 0x00 };
 
@@ -330,7 +303,7 @@ namespace randomx {
 			memcpy(code + codePos, codeReadDataset, readDatasetSize);
 			codePos += readDatasetSize;
 		}
-		generateProgramEpilogue(prog, pcfg);
+		generateProgramEpilogue(pcfg);
 	}
 
 	void JitCompilerX86::generateProgramLight(Program& prog, ProgramConfiguration& pcfg, uint32_t datasetOffset) {
@@ -346,7 +319,7 @@ namespace randomx {
 		emitByte(CALL);
 		emit32(superScalarHashOffset - (codePos + 4));
 		emit(codeReadDatasetLightSshFin, readDatasetLightFinSize);
-		generateProgramEpilogue(prog, pcfg);
+		generateProgramEpilogue(pcfg);
 	}
 
 	void JitCompilerX86::generateSuperscalarHash(SuperscalarProgramList &programs, std::vector<uint64_t> &reciprocalCache) {
@@ -397,7 +370,7 @@ namespace randomx {
 		emitByte(0xc0 + pcfg.readReg3);
 	}
 
-	void JitCompilerX86::generateProgramEpilogue(Program& prog, ProgramConfiguration& pcfg) {
+	void JitCompilerX86::generateProgramEpilogue(ProgramConfiguration& pcfg) {
 		emit(REX_MOV_RR64);
 		emitByte(0xc0 + pcfg.readReg0);
 		emit(REX_XOR_RAX_R64);

@@ -110,7 +110,6 @@ static void fill_block(const block *prev_block, const block *ref_block,
 void randomx_argon2_fill_segment_ref(const argon2_instance_t *instance,
 	argon2_position_t position) {
 	block *ref_block = NULL, *curr_block = NULL;
-	block address_block, input_block, zero_block;
 	uint64_t pseudo_rand, ref_index, ref_lane;
 	uint32_t prev_offset, curr_offset;
 	uint32_t starting_index;

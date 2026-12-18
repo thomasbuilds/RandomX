@@ -75,8 +75,6 @@ void runTest(const char* name, bool condition, FUNC f) {
 }
 
 int main() {
-	alignas(16) char testHash[32];
-
 	//std::cout << "Allocating randomx_cache..." << std::endl;
 	cache = randomx_alloc_cache(RANDOMX_FLAG_DEFAULT);
 

@@ -818,7 +818,6 @@ uint32_t rx_get_rounding_mode();
 
 #endif
 
-double loadDoublePortable(const void* addr);
 uint64_t mulh(uint64_t, uint64_t);
 int64_t smulh(int64_t, int64_t);
 uint64_t rotl(uint64_t, unsigned int);

@@ -63,9 +63,6 @@ namespace randomx {
 		DatasetInitFunc* getDatasetInitFunc() {
 			return nullptr;
 		}
-		uint8_t* getCode() {
-			return nullptr;
-		}
 		size_t getCodeSize() {
 			return 0;
 		}

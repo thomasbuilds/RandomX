@@ -46,9 +46,6 @@ namespace randomx {
 	static const char* mantissaMaskReg = "xmm13";
 	static const char* exponentMaskReg = "xmm14";
 	static const char* scaleMaskReg = "xmm15";
-	static const char* regIc = "rbx";
-	static const char* regIc32 = "ebx";
-	static const char* regIc8 = "bl";
 	static const char* regScratchpadAddr = "rsi";
 
 	void AssemblyGeneratorX86::generateProgram(Program& prog, randomx_flags flags) {

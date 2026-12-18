@@ -58,7 +58,6 @@ namespace randomx {
 
 		ProgramFunc* getProgramFunc() { return reinterpret_cast<ProgramFunc*>(code); }
 		DatasetInitFunc* getDatasetInitFunc();
-		uint8_t* getCode() { return code; }
 		size_t getCodeSize();
 
 		void enableWriting();

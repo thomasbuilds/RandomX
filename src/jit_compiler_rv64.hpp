@@ -54,9 +54,6 @@ namespace randomx {
 		DatasetInitFunc* getDatasetInitFunc() {
 			return (DatasetInitFunc*)((vectorCode && (vectorRegisterLength >= 256)) ? entryDataInitVector : entryDataInit);
 		}
-		uint8_t* getCode() {
-			return vectorCode ? vectorCode : state.code;
-		}
 		size_t getCodeSize();
 		void enableWriting();
 		void enableExecution();

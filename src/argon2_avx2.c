@@ -95,7 +95,6 @@ static void fill_block(__m256i* state, const block* ref_block,
 void randomx_argon2_fill_segment_avx2(const argon2_instance_t* instance,
 	argon2_position_t position) {
 	block* ref_block = NULL, * curr_block = NULL;
-	block address_block, input_block;
 	uint64_t pseudo_rand, ref_index, ref_lane;
 	uint32_t prev_offset, curr_offset;
 	uint32_t starting_index, i;

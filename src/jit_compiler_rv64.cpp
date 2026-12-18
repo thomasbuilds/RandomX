@@ -50,11 +50,9 @@ namespace {
 namespace rv64 {
 	constexpr uint16_t C_LUI    =     0x6001;
 	constexpr uint32_t LUI      = 0x00000037;
-	constexpr uint16_t C_ADDI   =     0x0001;
 	constexpr uint32_t ADDI     = 0x00000013;
 	constexpr uint32_t ADDIW    = 0x0000001b;
 	constexpr uint16_t C_ADD    =     0x9002;
-	constexpr uint32_t ADD      = 0x00000033;
 	constexpr uint32_t SHXADD   = 0x20000033; //Zba
 	constexpr uint32_t SLL      = 0x00001033;
 	constexpr uint32_t SRL      = 0x00005033;
@@ -139,7 +137,6 @@ namespace randomx {
 
 	constexpr int LiteralPoolReg = 3; //x3
 	constexpr int SpadReg = 5;  //x5
-	constexpr int DataReg = 6;  //x6
 	constexpr int SuperscalarReg = 7; //x7
 	constexpr int SshTmp1Reg = 28; //x28
 	constexpr int SshTmp2Reg = 29; //x29

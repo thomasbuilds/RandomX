@@ -47,7 +47,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef MAP_ANONYMOUS
 #define MAP_ANONYMOUS MAP_ANON
 #endif
-#define PAGE_READONLY PROT_READ
 #define PAGE_READWRITE (PROT_READ | PROT_WRITE)
 #define PAGE_EXECUTE_READ (PROT_READ | PROT_EXEC)
 #define PAGE_EXECUTE_READWRITE (PROT_READ | PROT_WRITE | PROT_EXEC)
@@ -207,8 +206,8 @@ int setPagesRWX(void* ptr, size_t bytes) {
 
 void* allocLargePagesMemory(size_t bytes) {
 	void* mem;
-	char *errfunc;
 #if defined(_WIN32) || defined(__CYGWIN__)
+	char *errfunc;
 	if (setPrivilege("SeLockMemoryPrivilege", 1, &errfunc))
 		return NULL;
 	size_t pageMinimum = GetLargePageMinimum();

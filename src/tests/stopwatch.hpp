@@ -54,14 +54,6 @@ public:
 		isRunning = true;
 		elapsed = 0;
 	}
-	void stop() {
-		if (isRunning) {
-			chrono_t endMark = std::chrono::high_resolution_clock::now();
-			uint64_t ns = std::chrono::duration_cast<sw_unit>(endMark - startMark).count();
-			elapsed += ns;
-			isRunning = false;
-		}
-	}
 	double getElapsed() const {
 		return getElapsedNanosec() / 1e+9;
 	}
